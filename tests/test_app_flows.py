@@ -247,7 +247,9 @@ def test_each_hostname_gets_its_own_identity(app_env):
     assert "og-counter.png" in counter and "og-markdown.png" not in counter
     for body, surface in ((counter, app_env.surfaces.COUNTER), (markdown, app_env.surfaces.MARKDOWN)):
         assert f'rel="canonical" href="https://{surface.host}/"' in body
-        assert surface.description in body
+        # The front page describes itself in the words people search for, where
+        # the surface has them (tests/test_seo.py); otherwise in its own.
+        assert (surface.search_description or surface.description) in body
 
 
 @pytest.mark.parametrize("host", ["x-abc.onrender.com", "localhost:8000", "", "unknown.example"])

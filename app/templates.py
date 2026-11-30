@@ -2,7 +2,7 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 from starlette.requests import Request
 
-from app import i18n, js_strings, surfaces
+from app import i18n, js_strings, seo, surfaces
 from app.i18n import N_
 from app.brand_logos import LOGOS, PLATFORM_GROUPS, brand_logo
 from app.articles import HOME_VS, WXRKS_COUNT
@@ -80,8 +80,18 @@ def _globals(request: Request) -> dict:
     suggested = None if is_admin_page else i18n.suggested_language(request)
 
     _install_language(lang)
+    surface = getattr(request.state, "surface", surfaces.DEFAULT)
+    faq = seo.faq(lang, surface.key)
     return {
-        "surface": getattr(request.state, "surface", surfaces.DEFAULT),
+        "surface": surface,
+        # The front page for searchers: its title and description lead with the
+        # words people search for (falling back, per language, to the line each
+        # replaces until its translation arrives), and its cards and structured
+        # data come from one list. See app/seo.py.
+        "search_title": i18n.first_translated(lang, surface.search_name, surface.name),
+        "search_description": i18n.first_translated(lang, surface.search_description, surface.description),
+        "faq": faq,
+        "structured_data": seo.structured_data(surface, lang, surface.url(canonical_path), faq),
         # Pages that talk about the counter by its address, whichever host
         # they're read on.
         "counter_surface": surfaces.COUNTER,

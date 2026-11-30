@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 15:53-0500\n"
+"POT-Creation-Date: 2026-11-30 15:21-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1078,6 +1078,13 @@ msgstr ""
 msgid "Enter the sign-in page as a web address, like https://example.com/login."
 msgstr ""
 
+msgid ""
+"Enter the site’s address above and start the count. Word Counter opens "
+"every page it can reach, counts the words on each one, and gives you the "
+"website’s word count in total, by folder and by page. Menus and footers "
+"are left out, and each page is counted once."
+msgstr ""
+
 msgid "Enter your website URL"
 msgstr ""
 
@@ -1253,6 +1260,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
+#. Translators: the front page's description in search results. Keep it
+#. under about 155 characters, and start with what the tool is.
+msgid ""
+"Free website word counter. Count every word on any site, by page, by "
+"folder and in total. Built to size translation projects, with CSV export."
+msgstr ""
+
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
 "ChatGPT, Cursor, VS Code and any app that speaks MCP."
@@ -1327,6 +1341,9 @@ msgid "High confidence"
 msgstr ""
 
 msgid "Host"
+msgstr ""
+
+msgid "How do I count the words on a website?"
 msgstr ""
 
 msgid "How long does a count take?"
@@ -1406,6 +1423,9 @@ msgid "Is my URL safe to share?"
 msgstr ""
 
 msgid "Is our help center bigger than our blog?"
+msgstr ""
+
+msgid "Is the website word counter free?"
 msgstr ""
 
 msgid ""
@@ -2860,6 +2880,12 @@ msgstr ""
 msgid "Web pages only."
 msgstr ""
 
+#. Translators: what people search for when they want this tool, shown first
+#. in the front page's title ("Website Word Counter — Count every word on a
+#. website"). Use the phrase people in your language would type.
+msgid "Website Word Counter"
+msgstr ""
+
 msgid "What about very large sites?"
 msgstr ""
 
@@ -2977,6 +3003,12 @@ msgid "Works with"
 msgstr ""
 
 msgid "Works with any website"
+msgstr ""
+
+msgid ""
+"Yes. It’s free to use, and you can start without signing up. Larger sites"
+" ask you to sign in with Google to finish. Word Counter is also open "
+"source, so you can run it on your own server."
 msgstr ""
 
 #, python-format
