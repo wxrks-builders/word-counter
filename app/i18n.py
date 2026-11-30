@@ -114,6 +114,33 @@ def gettext_for(lang: str):
     return translations_for(lang).gettext
 
 
+def is_translated(lang: str, message: str) -> bool:
+    """Whether `lang` has its own words for `message`. English always does.
+
+    Our compile leaves an untranslated message out of the .mo, so gettext
+    handing the source back is how one shows. A translation spelled exactly
+    like the source reads as missing too, and the callers then fall back to
+    words that say the same thing.
+    """
+    return lang == DEFAULT_LANG or gettext_for(lang)(message) != message
+
+
+def first_translated(lang: str, *messages: str) -> str:
+    """The first of `messages` that `lang` can say, translated; else the last.
+
+    For a line reworded in English while its translations are still on their
+    way: pass the new wording, then the one it replaces. English gets the new
+    one at once, and each language keeps its translated old line until the new
+    one comes back from wxrks, instead of showing English in the meantime.
+    Empty messages are skipped, so a surface without the new line just works.
+    """
+    present = [m for m in messages if m]
+    for message in present:
+        if is_translated(lang, message):
+            return gettext_for(lang)(message)
+    return gettext_for(lang)(present[-1]) if present else ""
+
+
 def ngettext_for(lang: str):
     """Plurals from the catalogue's own Plural-Forms rule.
 

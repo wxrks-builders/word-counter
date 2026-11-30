@@ -1,0 +1,175 @@
+"""The front page as a search result.
+
+People who want this tool search for a "website word counter". "Word Counter"
+on its own is the box you paste an essay into, so a title that says only that
+is found by the wrong people. These tests hold the page to saying what it is
+in the words people search for, without costing a translated page its
+translation.
+"""
+
+import json
+import re
+
+import pytest
+
+from app import i18n, seo, surfaces
+
+
+@pytest.fixture()
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "s.db"))
+    monkeypatch.setenv("MARKDOWN_DIR", str(tmp_path / "markdown"))
+    import importlib
+
+    import app.db as db
+    import app.main as main
+    importlib.reload(db)
+    importlib.reload(main)
+    from fastapi.testclient import TestClient
+
+    with TestClient(main.app) as test_client:
+        test_client.headers["host"] = surfaces.COUNTER.host
+        yield test_client
+
+
+def _title(html: str) -> str:
+    return re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+
+
+def _description(html: str) -> str:
+    return re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+
+
+def _structured(html: str) -> dict:
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    assert block, "the front page carries no structured data"
+    return json.loads(block.group(1))
+
+
+def _only(lang_strings: dict[str, str]):
+    """A catalogue that knows `lang_strings` and nothing else, the state a
+    language is in between an English rewording and its translation."""
+    return lambda message: lang_strings.get(message, message)
+
+
+class TestTheTitleSaysWhatPeopleSearchFor:
+    def test_it_leads_with_the_search_phrase(self, client):
+        title = _title(client.get("/").text)
+        assert title.startswith("Website Word Counter"), title
+        assert "Count every word on a website" in title
+
+    def test_it_fits_a_search_result(self, client):
+        """Google cuts a title at roughly 60 characters."""
+        assert len(_title(client.get("/").text)) <= 60
+
+    def test_the_description_starts_with_what_the_tool_is(self, client):
+        description = _description(client.get("/").text)
+        assert description.startswith("Free website word counter"), description
+        assert len(description) <= 160, len(description)
+
+    def test_shared_links_carry_the_same_words(self, client):
+        html = client.get("/").text
+        og_title = re.search(r'<meta property="og:title" content="([^"]*)"', html).group(1)
+        assert og_title.startswith("Website Word Counter")
+
+    def test_the_page_itself_says_the_phrase(self, client):
+        """A title the page never repeats is a promise the page doesn't keep."""
+        body = client.get("/").text.split("</head>", 1)[1].lower()
+        assert "website word counter" in body
+        assert "count the words on a website" in body
+
+    def test_other_pages_keep_the_product_name(self, client):
+        """Only the front door is found by search. Sign-in is the product's."""
+        title = _title(client.get("/login").text)
+        assert "Word Counter" in title and "Website Word Counter" not in title, title
+
+    def test_the_markdown_site_is_untouched(self, client):
+        client.headers["host"] = surfaces.MARKDOWN.host
+        html = client.get("/").text
+        assert _title(html).startswith("Site to Markdown")
+        assert "application/ld+json" not in html
+
+
+class TestATranslatedPageKeepsItsTranslation:
+    """The new English lines reach each language only when wxrks returns them.
+    Until then a translated page must not show English where it had its own
+    words a release ago."""
+
+    def test_english_always_gets_the_new_line(self):
+        assert i18n.first_translated("en", "new", "old") == "new"
+
+    def test_a_language_without_the_new_line_keeps_the_old_one(self, monkeypatch):
+        monkeypatch.setattr(i18n, "gettext_for", lambda lang: _only({"old": "alt"}))
+        assert i18n.first_translated("de", "new", "old") == "alt"
+
+    def test_a_language_with_the_new_line_uses_it(self, monkeypatch):
+        monkeypatch.setattr(i18n, "gettext_for", lambda lang: _only({"old": "alt", "new": "neu"}))
+        assert i18n.first_translated("de", "new", "old") == "neu"
+
+    def test_a_surface_without_a_search_name_falls_back_to_its_name(self):
+        assert i18n.first_translated("en", "", "Site to Markdown") == "Site to Markdown"
+
+    def test_the_pseudo_locale_counts_as_translated(self):
+        """It wraps every string, which is what makes unextracted text show."""
+        assert i18n.is_translated(i18n.PSEUDO_LANG, "anything")
+
+    def test_an_untranslated_card_is_left_out_not_shown_in_english(self, monkeypatch):
+        _icon, old_question, old_answer, _surface = seo.FAQ[1]
+        monkeypatch.setattr(
+            i18n, "gettext_for", lambda lang: _only({old_question: "Frage", old_answer: "Antwort"})
+        )
+        assert seo.faq("de") == [(seo.FAQ[1][0], "Frage", "Antwort")]
+
+    def test_english_shows_every_card(self):
+        assert len(seo.faq("en")) == len(seo.FAQ)
+
+    def test_the_markdown_site_asks_nothing_about_counting_words(self, client):
+        """How a crawl behaves is the same on both sites. What a word counter
+        costs is not the Markdown site's question."""
+        assert [question for _icon, question, _answer in seo.faq("en", "markdown")] == [
+            "Why does a crawl take a while?", "What if the site blocks bots?",
+        ]
+        client.headers["host"] = surfaces.MARKDOWN.host
+        assert "website word counter" not in client.get("/").text.lower()
+
+    def test_no_language_drops_below_the_publishing_line(self):
+        """Six new strings must not unpublish a language that was live."""
+        for lang in i18n.LANGUAGES:
+            if lang != i18n.DEFAULT_LANG and i18n.coverage(lang) > 0:
+                assert i18n.coverage(lang) >= i18n.PUBLISH_AT, lang
+
+
+class TestStructuredData:
+    def test_it_describes_a_free_web_application(self, client):
+        graph = {node["@type"]: node for node in _structured(client.get("/").text)["@graph"]}
+        app = graph["WebApplication"]
+        assert app["name"] == "Word Counter"
+        assert app["alternateName"] == "Website Word Counter"
+        assert app["url"] == surfaces.COUNTER.url("/")
+        assert app["offers"]["price"] == "0" and app["isAccessibleForFree"] is True
+        assert app["publisher"]["name"] == "wxrks"
+
+    def test_its_questions_are_the_ones_on_the_page(self, client):
+        """Structured data that says more than the page does is what search
+        engines penalise, so both come from one list."""
+        html = client.get("/").text
+        faq = next(n for n in _structured(html)["@graph"] if n["@type"] == "FAQPage")
+        asked = [entry["name"] for entry in faq["mainEntity"]]
+        assert asked == [question for _icon, question, _answer in seo.faq("en")]
+        body = html.split("</head>", 1)[1]
+        for entry in faq["mainEntity"]:
+            assert entry["name"] in body, entry["name"]
+            assert entry["acceptedAnswer"]["text"].split(".")[0] in body
+
+    def test_it_cannot_break_out_of_its_script_tag(self):
+        """A translation containing </script> would end the block early."""
+        from app.templates import templates
+
+        hostile = {"name": "</script><script>alert(1)</script>"}
+        rendered = templates.env.from_string("{{ data | tojson }}").render(data=hostile)
+        assert "</script>" not in rendered
+
+    def test_a_language_names_itself(self):
+        data = seo.structured_data(surfaces.COUNTER, "de", surfaces.COUNTER.url("/de/"), seo.faq("de"))
+        assert data["@graph"][0]["inLanguage"] == "de-DE"
+        assert data["@graph"][0]["url"].endswith("/de/")

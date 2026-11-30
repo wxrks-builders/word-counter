@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 15:53-0500\n"
+"POT-Creation-Date: 2026-11-30 15:21-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -1205,6 +1205,13 @@ msgstr "Insira o e-mail (ou nome de usuário) e a senha."
 msgid "Enter the sign-in page as a web address, like https://example.com/login."
 msgstr "Insira o endereço da página de login, como https://example.com/login."
 
+msgid ""
+"Enter the site’s address above and start the count. Word Counter opens "
+"every page it can reach, counts the words on each one, and gives you the "
+"website’s word count in total, by folder and by page. Menus and footers "
+"are left out, and each page is counted once."
+msgstr ""
+
 msgid "Enter your website URL"
 msgstr "Insira o URL do seu site"
 
@@ -1415,6 +1422,13 @@ msgstr[1] ""
 "Gratuito para usar. Não é necessário se cadastrar para começar. Sites com"
 " mais de %(n)s palavras exigem login do Google para concluir."
 
+#. Translators: the front page's description in search results. Keep it
+#. under about 155 characters, and start with what the tool is.
+msgid ""
+"Free website word counter. Count every word on any site, by page, by "
+"folder and in total. Built to size translation projects, with CSV export."
+msgstr ""
+
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
 "ChatGPT, Cursor, VS Code and any app that speaks MCP."
@@ -1507,6 +1521,9 @@ msgstr "Alta confiança"
 
 msgid "Host"
 msgstr "Hospedar"
+
+msgid "How do I count the words on a website?"
+msgstr ""
 
 msgid "How long does a count take?"
 msgstr "Quanto tempo leva para fazer uma contagem?"
@@ -1602,6 +1619,9 @@ msgstr "Meu URL é seguro para compartilhar?"
 
 msgid "Is our help center bigger than our blog?"
 msgstr "Nossa central de ajuda é maior que nosso blog?"
+
+msgid "Is the website word counter free?"
+msgstr ""
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -3317,6 +3337,12 @@ msgstr ""
 msgid "Web pages only."
 msgstr "Somente páginas da web."
 
+#. Translators: what people search for when they want this tool, shown first
+#. in the front page's title ("Website Word Counter — Count every word on a
+#. website"). Use the phrase people in your language would type.
+msgid "Website Word Counter"
+msgstr ""
+
 msgid "What about very large sites?"
 msgstr "E quanto a sites muito grandes?"
 
@@ -3446,6 +3472,12 @@ msgstr "Compatível com"
 
 msgid "Works with any website"
 msgstr "Funciona com qualquer site"
+
+msgid ""
+"Yes. It’s free to use, and you can start without signing up. Larger sites"
+" ask you to sign in with Google to finish. Word Counter is also open "
+"source, so you can run it on your own server."
+msgstr ""
 
 #, python-format
 msgid ""

@@ -47,6 +47,11 @@ class Surface:
     # Hostnames this surface used to live on. Requests there are still this
     # surface's; see moved_from() for when they're redirected instead.
     old_hosts: tuple[str, ...] = ()
+    # What people type into a search box when they want this, where that isn't
+    # the product's name. Leads the front page's title and its description;
+    # empty means the name and description above already say it.
+    search_name: str = ""
+    search_description: str = ""
 
     @property
     def origin(self) -> str:
@@ -120,6 +125,19 @@ COUNTER = Surface(
     default_capture_markdown=False,
     demo_run_id=os.environ.get("COUNTER_DEMO_RUN_ID", ""),
     old_hosts=_hosts("COUNTER_OLD_HOSTS", "wordcount.wxrks.app,wordcounter.wxrks.app"),
+    # "Word counter" alone is the box you paste an essay into. People looking
+    # for this type "website word counter" or "website word count", and the
+    # front page has to say it in those words to be found.
+    # Translators: what people search for when they want this tool, shown first
+    # in the front page's title ("Website Word Counter — Count every word on a
+    # website"). Use the phrase people in your language would type.
+    search_name=N_("Website Word Counter"),
+    # Translators: the front page's description in search results. Keep it
+    # under about 155 characters, and start with what the tool is.
+    search_description=N_(
+        "Free website word counter. Count every word on any site, by page, by folder and in "
+        "total. Built to size translation projects, with CSV export."
+    ),
 )
 
 

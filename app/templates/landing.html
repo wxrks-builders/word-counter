@@ -1,4 +1,12 @@
 {% extends "base.html" %}
+{# The one page people reach from a search, so its title and description lead
+   with what they searched for (surface.search_name) rather than the product's
+   name, and it describes itself in structured data. See app/seo.py. #}
+{% block title %}{{ search_title }} — {{ _(surface.tagline) }}{% endblock %}
+{% block og_title %}{{ search_title }} — {{ _(surface.tagline) }}{% endblock %}
+{% block description %}{{ search_description }}{% endblock %}
+{% block og_description %}{{ search_description }}{% endblock %}
+{% block head %}{% if surface.key == "counter" %}<script type="application/ld+json">{{ structured_data | tojson }}</script>{% endif %}{% endblock %}
 {% block body %}
   {# The public front door. Everything here comes from `surface`, so both
      hostnames share this template and differ only in what they say. #}
