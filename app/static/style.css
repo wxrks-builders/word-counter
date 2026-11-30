@@ -1682,6 +1682,21 @@ a.lang-option.is-current .lang-option-code { color: var(--brand); }
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
+/* What the tool is, in a small line over the headline and inside the same
+   heading. Everything the headline sets for large type is undone here. */
+.home-kicker {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: wrap;
+  color: var(--muted);
+}
+/* Arabic letters join; spacing them apart breaks the word. */
+:lang(ar) .home-kicker { letter-spacing: 0; }
 .home-sub { margin: 20px 0 0; max-width: 34rem; font-size: 18px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 .home-form { margin-top: 28px; }
 .home-form-row { display: flex; flex-wrap: wrap; gap: 8px; }

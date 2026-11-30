@@ -125,6 +125,15 @@ def is_translated(lang: str, message: str) -> bool:
     return lang == DEFAULT_LANG or gettext_for(lang)(message) != message
 
 
+def if_translated(lang: str, message: str) -> str:
+    """`message` in `lang`, or nothing where the language doesn't have it yet.
+
+    For a line a page reads fine without, where a gap is better than a line of
+    English in the middle of a translated page.
+    """
+    return gettext_for(lang)(message) if message and is_translated(lang, message) else ""
+
+
 def first_translated(lang: str, *messages: str) -> str:
     """The first of `messages` that `lang` can say, translated; else the last.
 

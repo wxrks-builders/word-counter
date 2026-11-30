@@ -112,8 +112,9 @@ def structured_data(surface, lang: str, url: str, cards: list[tuple[str, str, st
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "publisher": PUBLISHER,
     }
-    if surface.search_name and i18n.is_translated(lang, surface.search_name):
-        app["alternateName"] = _(surface.search_name)
+    alternate_name = i18n.if_translated(lang, surface.search_name)
+    if alternate_name:
+        app["alternateName"] = alternate_name
     graph: list[dict] = [app]
     if cards:
         graph.append({

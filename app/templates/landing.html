@@ -29,7 +29,9 @@
        everything that explains the product comes after it. #}
     <section class="home-hero">
       <div class="home-hero-copy">
-        <h1>{% if surface.key == "markdown" %}{{ _(surface.headline) }}{% else %}{{ _('Know how much content you’re dealing with.') }}{% endif %}</h1>
+        {# The kicker sits inside the heading on purpose: it is what the page
+           is, and the line under it is what it's for. #}
+        <h1>{% if search_kicker %}<span class="home-kicker">{{ search_kicker }}</span> {% endif %}{% if surface.key == "markdown" %}{{ _(surface.headline) }}{% else %}{{ _('Know how much content you’re dealing with.') }}{% endif %}</h1>
         <p class="home-sub">{% if surface.key == "markdown" %}{{ _(surface.lede) }}{% else %}{{ _('Quoting a translation, planning a website rewrite or moving to a new CMS? Get a word count for your site, broken down by page and folder, so you can scope the work before you commit.') }}{% endif %}</p>
         <form class="home-form" method="post" action="{{ url('/start') }}">
           <div class="home-form-row">
