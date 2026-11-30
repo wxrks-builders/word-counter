@@ -1336,6 +1336,10 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"أدخل عنوان الموقع أعلاه وابدأ العدّ. يفتح Word Counter كل صفحة يمكنه "
+"الوصول إليها، ويحصي الكلمات في كل منها، ويعرض إجمالي عدد كلمات الموقع، "
+"حسب المجلد والصفحة. تُستثنى القوائم والتذييلات، وتُحتسب كل صفحة مرة "
+"واحدة."
 
 msgid "Enter your website URL"
 msgstr "أدخل عنوان URL لموقعك الإلكتروني"
@@ -1576,6 +1580,9 @@ msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
 msgstr ""
+"عداد كلمات مجاني للمواقع الإلكترونية. احسب كل كلمة في أي موقع، حسب الصفحة"
+" والمجلد والإجمالي. مصمم لتقدير حجم مشاريع الترجمة، مع إمكانية التصدير "
+"بصيغة CSV."
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1682,7 +1689,7 @@ msgid "Host"
 msgstr "المضيف"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "كيف أعدّ الكلمات على موقع إلكتروني؟"
 
 msgid "How long does a count take?"
 msgstr "كم يستغرق إجراء العدّ؟"
@@ -1792,7 +1799,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "هل مركز المساعدة لدينا أكبر من مدونتنا؟"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "هل عداد كلمات المواقع الإلكترونية مجاني؟"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -3518,7 +3525,7 @@ msgstr "صفحات الويب فقط."
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "عداد كلمات المواقع الإلكترونية"
 
 msgid "What about very large sites?"
 msgstr "ماذا عن المواقع الكبيرة جدًا؟"
@@ -3654,6 +3661,9 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"نعم. استخدامه مجاني، ويمكنك البدء دون إنشاء حساب. تطلب منك المواقع الأكبر"
+" تسجيل الدخول باستخدام Google لإكمال العملية. Word Counter مفتوح المصدر "
+"أيضًا، لذا يمكنك تشغيله على خادمك الخاص."
 
 #, python-format
 msgid ""

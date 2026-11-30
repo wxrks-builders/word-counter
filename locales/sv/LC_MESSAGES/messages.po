@@ -1202,6 +1202,10 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"Ange webbplatsens adress ovan och starta räkningen. Word Counter öppnar "
+"varje sida som den kan nå, räknar orden på varje sida och ger dig "
+"webbplatsens totala ordantal, uppdelat efter mapp och sida. Menyer och "
+"sidfötter utelämnas, och varje sida räknas en gång."
 
 msgid "Enter your website URL"
 msgstr "Ange webbadressen till din webbplats"
@@ -1420,6 +1424,8 @@ msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
 msgstr ""
+"Gratis ordräknare för webbplatser. Räkna varje ord per sida, per mapp och"
+" totalt. Gjord för att uppskatta översättningsprojekt, med CSV-export."
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1515,7 +1521,7 @@ msgid "Host"
 msgstr "Värd"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "Hur räknar jag orden på en webbplats?"
 
 msgid "How long does a count take?"
 msgstr "Hur lång tid tar en räkning?"
@@ -1613,7 +1619,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "Är vårt hjälpcenter större än vår blogg?"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "Är ordräknaren för webbplatser gratis?"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -3321,7 +3327,7 @@ msgstr "Endast webbsidor."
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "Ordräknare för webbplatser"
 
 msgid "What about very large sites?"
 msgstr "Hur är det med mycket stora webbplatser?"
@@ -3458,6 +3464,9 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"Ja. Det är gratis att använda, och du kan börja utan att registrera dig. "
+"Större webbplatser ber dig att logga in med Google för att slutföra. Word"
+" Counter är också öppen källkod, så du kan köra den på din egen server."
 
 #, python-format
 msgid ""
