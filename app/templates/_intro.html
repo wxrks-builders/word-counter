@@ -146,16 +146,15 @@
 <section class="home-section home-faq">
   <h2 class="home-h2 home-h2-center">{{ _('Questions people ask') }}</h2>
   <div class="home-faq-grid">
+    {# The cards are app/seo.py's FAQ, so the page and its structured data
+       can't drift apart. #}
+    {% for faq_icon, question, answer in faq %}
     <article class="home-card">
-      <span class="home-icon">{{ icon('timer', 20) }}</span>
-      <h3 class="home-h3">{{ _('Why does a crawl take a while?') }}</h3>
-      <p>{{ _('Each page is opened in a real browser and counted only once it has finished loading — usually a second or two more per page. Tools that read a page the moment it appears finish sooner, but miss text that loads afterwards; on some sites that’s whole sections. You don’t have to wait: if you’re signed in, you’ll get an email when the crawl finishes.') }}</p>
+      <span class="home-icon">{{ icon(faq_icon, 20) }}</span>
+      <h3 class="home-h3">{{ question }}</h3>
+      <p>{{ answer }}</p>
     </article>
-    <article class="home-card">
-      <span class="home-icon">{{ icon('shield-alert', 20) }}</span>
-      <h3 class="home-h3">{{ _('What if the site blocks bots?') }}</h3>
-      <p>{{ _('Some sites use bot protection such as Cloudflare or Akamai. Pages it blocks are listed separately, never counted as empty, so you can see the total is incomplete. If it’s your site, a staging copy often works best — including one behind a browser username-and-password pop-up.') }}</p>
-    </article>
+    {% endfor %}
   </div>
 </section>
 
