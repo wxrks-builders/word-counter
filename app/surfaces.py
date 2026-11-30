@@ -130,7 +130,8 @@ COUNTER = Surface(
     # front page has to say it in those words to be found.
     # Translators: what people search for when they want this tool, shown first
     # in the front page's title ("Website Word Counter — Count every word on a
-    # website"). Use the phrase people in your language would type.
+    # website") and as a small line over its headline. Use the phrase people in
+    # your language would type.
     search_name=N_("Website Word Counter"),
     # Translators: the front page's description in search results. Keep it
     # under about 155 characters, and start with what the tool is.

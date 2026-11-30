@@ -40,6 +40,10 @@ def _description(html: str) -> str:
     return re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
 
 
+def _h1(html: str) -> str:
+    return re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", html, re.S).group(1))
+
+
 def _structured(html: str) -> dict:
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     assert block, "the front page carries no structured data"
@@ -78,6 +82,13 @@ class TestTheTitleSaysWhatPeopleSearchFor:
         assert "website word counter" in body
         assert "count the words on a website" in body
 
+    def test_the_headline_names_the_tool(self, client):
+        """A heading says what a page is. This one says it first, in a small
+        line, and keeps the headline it had."""
+        headline = _h1(client.get("/").text)
+        assert headline.startswith("Website Word Counter"), headline
+        assert "Know how much content" in headline
+
     def test_other_pages_keep_the_product_name(self, client):
         """Only the front door is found by search. Sign-in is the product's."""
         title = _title(client.get("/login").text)
@@ -88,6 +99,7 @@ class TestTheTitleSaysWhatPeopleSearchFor:
         html = client.get("/").text
         assert _title(html).startswith("Site to Markdown")
         assert "application/ld+json" not in html
+        assert "home-kicker" not in html
 
 
 class TestATranslatedPageKeepsItsTranslation:
@@ -108,6 +120,19 @@ class TestATranslatedPageKeepsItsTranslation:
 
     def test_a_surface_without_a_search_name_falls_back_to_its_name(self):
         assert i18n.first_translated("en", "", "Site to Markdown") == "Site to Markdown"
+
+    def test_a_line_the_page_can_do_without_is_left_out_until_translated(self, monkeypatch):
+        """The line over the headline: a gap reads better than English there."""
+        monkeypatch.setattr(i18n, "gettext_for", lambda lang: _only({}))
+        assert i18n.if_translated("de", "Website Word Counter") == ""
+        assert i18n.if_translated("en", "Website Word Counter") == "Website Word Counter"
+        assert i18n.if_translated("de", "") == ""
+
+    def test_and_shown_once_the_language_has_it(self, monkeypatch):
+        monkeypatch.setattr(
+            i18n, "gettext_for", lambda lang: _only({"Website Word Counter": "Website-Wortzähler"})
+        )
+        assert i18n.if_translated("de", "Website Word Counter") == "Website-Wortzähler"
 
     def test_the_pseudo_locale_counts_as_translated(self):
         """It wraps every string, which is what makes unextracted text show."""

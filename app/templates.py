@@ -90,6 +90,10 @@ def _globals(request: Request) -> dict:
         # data come from one list. See app/seo.py.
         "search_title": i18n.first_translated(lang, surface.search_name, surface.name),
         "search_description": i18n.first_translated(lang, surface.search_description, surface.description),
+        # The same words as a small line over the headline, so the page's
+        # heading names what the tool is. Left out, not shown in English, in a
+        # language that doesn't have them yet.
+        "search_kicker": i18n.if_translated(lang, surface.search_name),
         "faq": faq,
         "structured_data": seo.structured_data(surface, lang, surface.url(canonical_path), faq),
         # Pages that talk about the counter by its address, whichever host
