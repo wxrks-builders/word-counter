@@ -1079,6 +1079,8 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"在上方输入网站地址，然后开始统计。Word Counter "
+"会打开所有可访问的页面，统计每个页面的字数，并为您提供网站的总字数，以及按文件夹和页面划分的字数。不计入菜单和页脚，每个页面仅计数一次。"
 
 msgid "Enter your website URL"
 msgstr "输入您的网站网址"
@@ -1261,7 +1263,7 @@ msgstr[0] "免费使用。 无需注册即可开始。 超过 %(n)s 个词的网
 msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
-msgstr ""
+msgstr "免费网站字数统计工具。统计任意网站的每个页面、每个文件夹及总字数。专为估算翻译项目规模而打造，支持导出 CSV。"
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1343,7 +1345,7 @@ msgid "Host"
 msgstr "主机"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "如何统计网站上的字数？"
 
 msgid "How long does a count take?"
 msgstr "统计需要多长时间？"
@@ -1427,7 +1429,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "我们的帮助中心比博客内容更多吗？"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "网站字数统计工具免费吗？"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -2905,7 +2907,7 @@ msgstr "仅限网页。"
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "网站字数统计工具"
 
 msgid "What about very large sites?"
 msgstr "超大型网站呢？"
@@ -3031,6 +3033,8 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"是的。免费使用，无需注册即可开始。对于较大的网站，您需要使用 Google 登录才能完成操作。Word Counter "
+"也是开源软件，因此您可以在自己的服务器上运行它。"
 
 #, python-format
 msgid ""

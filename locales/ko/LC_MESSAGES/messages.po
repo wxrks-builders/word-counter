@@ -1093,6 +1093,9 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"위에 사이트 주소를 입력하고 단어 수 계산을 시작하세요. Word Counter는 접근할 수 있는 모든 페이지를 열어 각 페이지의 "
+"단어 수를 세고, 웹사이트의 전체 단어 수와 폴더별 및 페이지별 단어 수를 제공합니다. 메뉴와 푸터는 제외되며, 각 페이지는 한 "
+"번만 계산됩니다."
 
 msgid "Enter your website URL"
 msgstr "웹사이트 URL을 입력하세요."
@@ -1288,6 +1291,8 @@ msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
 msgstr ""
+"무료 웹사이트 단어 수 세기. 모든 사이트의 단어 수를 페이지별, 폴더별, 전체로 확인하세요. 번역 프로젝트 규모 산정을 위해 "
+"제작되었으며, CSV 내보내기를 제공합니다."
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1371,7 +1376,7 @@ msgid "Host"
 msgstr "호스트"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "웹사이트의 단어 수는 어떻게 세나요?"
 
 msgid "How long does a count take?"
 msgstr "단어 수를 세는 데 얼마나 걸리나요?"
@@ -1457,7 +1462,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "도움말 센터가 블로그보다 더 큰가요?"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "웹사이트 단어 수 세기는 무료인가요?"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -2997,7 +3002,7 @@ msgstr "웹 페이지 전용."
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "웹사이트 단어 수 세기"
 
 msgid "What about very large sites?"
 msgstr "매우 큰 사이트는 어떻습니까?"
@@ -3129,6 +3134,8 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"예. 무료로 사용할 수 있으며, 가입하지 않고도 시작할 수 있습니다. 규모가 큰 사이트에서는 완료하려면 Google 계정으로 "
+"로그인해야 합니다. Word Counter는 오픈 소스이기도 하므로 자체 서버에서 실행할 수 있습니다."
 
 #, python-format
 msgid ""

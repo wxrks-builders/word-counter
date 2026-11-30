@@ -1214,6 +1214,11 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"Introduce arriba la dirección del sitio y empieza el recuento. Word "
+"Counter abre todas las páginas a las que puede acceder, cuenta las "
+"palabras de cada una y te da el recuento total de palabras del sitio web,"
+" por carpeta y por página. Se excluyen los menús y los pies de página, y "
+"cada página se cuenta una sola vez."
 
 msgid "Enter your website URL"
 msgstr "Introduce la URL de tu sitio web"
@@ -1432,6 +1437,9 @@ msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
 msgstr ""
+"Contador de palabras de sitios web gratis. Cuenta cada palabra por "
+"página, por carpeta y en total. Para medir proyectos de traducción, con "
+"exportación a CSV."
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1529,7 +1537,7 @@ msgid "Host"
 msgstr "Alojamiento web"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "¿Cómo cuento las palabras de un sitio web?"
 
 msgid "How long does a count take?"
 msgstr "¿Cuánto tarda un recuento?"
@@ -1627,7 +1635,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "¿Nuestro centro de ayuda es más grande que nuestro blog?"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "¿El contador de palabras de sitios web es gratis?"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -3361,7 +3369,7 @@ msgstr "Solo páginas web."
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "Contador de palabras de sitios web"
 
 msgid "What about very large sites?"
 msgstr "¿Y qué pasa con los sitios muy grandes?"
@@ -3498,6 +3506,9 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"Sí. Es gratis y puedes empezar sin registrarte. Los sitios más grandes te"
+" piden que inicies sesión con Google para terminar. Word Counter también "
+"es de código abierto, así que puedes ejecutarlo en tu propio servidor."
 
 #, python-format
 msgid ""

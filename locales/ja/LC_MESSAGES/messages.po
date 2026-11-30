@@ -1093,6 +1093,8 @@ msgid ""
 "website’s word count in total, by folder and by page. Menus and footers "
 "are left out, and each page is counted once."
 msgstr ""
+"上にサイトのアドレスを入力して、カウントを開始してください。Word "
+"Counterはアクセス可能なすべてのページを開いて各ページの単語数を数え、ウェブサイト全体、フォルダー別、ページ別の単語数を表示します。メニューとフッターは除外され、各ページは1回だけカウントされます。"
 
 msgid "Enter your website URL"
 msgstr "ウェブサイトのURLを入力してください"
@@ -1285,7 +1287,7 @@ msgstr[0] "無料でご利用いただけます。 開始に登録は不要で�
 msgid ""
 "Free website word counter. Count every word on any site, by page, by "
 "folder and in total. Built to size translation projects, with CSV export."
-msgstr ""
+msgstr "無料で使えるウェブサイトの単語数カウンター。あらゆるサイトの単語数を、ページ別、フォルダー別、合計でカウントできます。翻訳プロジェクトの規模を把握でき、CSVにエクスポートできます。"
 
 msgid ""
 "Free with a Word Counter account. Works with Claude Code, Claude, "
@@ -1367,7 +1369,7 @@ msgid "Host"
 msgstr "ホスト"
 
 msgid "How do I count the words on a website?"
-msgstr ""
+msgstr "ウェブサイトの単語数を数えるにはどうすればよいですか？"
 
 msgid "How long does a count take?"
 msgstr "カウントにはどのくらい時間がかかりますか？"
@@ -1453,7 +1455,7 @@ msgid "Is our help center bigger than our blog?"
 msgstr "ヘルプセンターはブログより大きいですか？"
 
 msgid "Is the website word counter free?"
-msgstr ""
+msgstr "ウェブサイトの単語数カウンターは無料ですか？"
 
 msgid ""
 "It also assumes this app is what's slowing you down. A site that rate-"
@@ -2977,7 +2979,7 @@ msgstr "ウェブページのみ。"
 #. website") and as a small line over its headline. Use the phrase people in
 #. your language would type.
 msgid "Website Word Counter"
-msgstr ""
+msgstr "ウェブサイトの単語数カウンター"
 
 msgid "What about very large sites?"
 msgstr "非常に大規模なサイトの場合はどうなりますか？"
@@ -3110,6 +3112,8 @@ msgid ""
 " ask you to sign in with Google to finish. Word Counter is also open "
 "source, so you can run it on your own server."
 msgstr ""
+"はい。無料でご利用いただけます。登録せずに始められます。大規模なサイトでは、完了するためにGoogleでのログインが求められます。Word "
+"Counterはオープンソースでもあるため、ご自身のサーバーで実行できます。"
 
 #, python-format
 msgid ""
